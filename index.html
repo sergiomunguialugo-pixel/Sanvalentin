@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Itzel 💛</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #FFF3B0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 650px;
+      position: relative;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 { font-size: 3em; }
+
+    .mensaje {
+      font-size: 1.2em;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .pregunta {
+      font-size: 2.3em;
+      color: #d6336c;
+      margin-bottom: 30px;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    button {
+      font-size: 1.1em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .si { background: #ff6b9c; color: white; }
+    .no { background: #adb5bd; color: white; }
+
+    .respuesta {
+      margin-top: 30px;
+      font-size: 2em;
+      display: none;
+      animation: aparecer 0.8s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STICKERS */
+    .sticker {
+      position: absolute;
+      width: 110px;
+      filter: drop-shadow(3px 6px 6px rgba(0,0,0,0.25));
+      animation: flotarSticker 6s ease-in-out infinite;
+    }
+
+    @keyframes flotarSticker {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    .s1 { top: -40px; left: -40px; animation-delay: 0s; }
+    .s2 { top: -45px; right: -40px; animation-delay: 1s; }
+    .s3 { bottom: -40px; left: -40px; animation-delay: 2s; }
+    .s4 { bottom: -45px; right: -45px; animation-delay: 3s; }
+
+    /* FOTO FINAL */
+    .foto-final {
+      margin-top: 30px;
+      display: none;
+    }
+
+    .foto-final img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: aparecer 1s ease forwards;
+    }
+
+    /* CORAZONES */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: flotar 4s linear forwards;
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="musica" src="Usagi y momonga/TOP.mp3" loop></audio>
+
+  <div class="container">
+    <img src="Usagi y momonga/usagi1.png" class="sticker s1">
+    <img src="Usagi y momonga/usagi2.png" class="sticker s2">
+    <img src="Usagi y momonga/momonga1.png" class="sticker s3">
+    <img src="Usagi y momonga/momonga2.png" class="sticker s4">
+
+    <h1>Itzel 💛</h1>
+
+    <p class="mensaje">
+      Eres todo lo que quiero desde que llegaste.<br>
+      ¡Y me gustaria hacerte una propuesta muuy especial!
+    </p>
+
+    <div class="pregunta">¿Quieres ser mi San Valentín? </div>
+
+    <div class="botones">
+      <button class="si" onclick="decirSi()">Sí 😛</button>
+      <button class="no" onmouseover="moverNo()">No :></button>
+    </div>
+
+    <div class="respuesta" id="respuesta"></div>
+
+    <div class="foto-final" id="fotoFinal">
+      <img src="Usagi y momonga/nosotros.jpeg" alt="💛">
+    </div>
+  </div>
+
+  <script>
+    function decirSi() {
+      mostrarRespuesta("Te amo 💛", "#d6336c", true);
+    }
+
+    function mostrarRespuesta(texto, color, corazones) {
+      const r = document.getElementById("respuesta");
+      r.style.display = "block";
+      r.style.color = color;
+      r.innerHTML = texto;
+
+      document.getElementById("fotoFinal").style.display = "block";
+      document.getElementById("musica").play();
+
+      if (corazones) lanzarCorazones();
+    }
+
+    function moverNo() {
+      const boton = document.querySelector(".no");
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      boton.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function lanzarCorazones() {
+      for (let i = 0; i < 30; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
